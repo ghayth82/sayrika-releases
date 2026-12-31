@@ -1,4 +1,4 @@
-name: Build Sawti installers
+name: Build Sayrika installers
 
 # The source code lives in the private repository ghayth82/sawti.
 # This public repository only builds it (free minutes for public repos) and
@@ -107,7 +107,7 @@ jobs:
           Add-Content -Path $env:GITHUB_ENV -Value "SAWTI_VC_REDIST_DIRS=$($crt.FullName);$($omp.FullName)"
 
       # Speaker recognition (sherpa-onnx): link the shared Windows build and
-      # ship its DLLs next to Sawti.exe (resource "sherpa-libs" -> ".").
+      # ship its DLLs next to Sayrika.exe (resource "sherpa-libs" -> ".").
       - name: Stage speaker-recognition libraries (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -141,7 +141,7 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $setup = Get-ChildItem src-tauri/target/release/bundle/nsis -Filter *-setup.exe | Select-Object -First 1
-          $dest = Join-Path $env:RUNNER_TEMP "Sawti"
+          $dest = Join-Path $env:RUNNER_TEMP "Sayrika"
           $p = Start-Process -FilePath $setup.FullName -ArgumentList '/S','/PORTABLE',"/D=$dest" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "portable install failed: $($p.ExitCode)" }
           if (-not (Test-Path (Join-Path $dest "portable"))) { throw "portable marker missing" }
@@ -185,7 +185,7 @@ jobs:
       - name: Read version
         id: v
         run: |
-          v=$(ls out | sed -n 's/^Sawti_\([0-9][0-9.]*\)_.*/\1/p' | sort -u)
+          v=$(ls out | sed -n 's/^Sayrika_\([0-9][0-9.]*\)_.*/\1/p' | sort -u)
           if [ "$(echo "$v" | wc -l)" -ne 1 ] || [ -z "$v" ]; then
             echo "Installers of different or unknown versions: $v"; exit 1
           fi
@@ -208,13 +208,13 @@ jobs:
 
           | الملف | النظام |
           |---|---|
-          | `Sawti_..._x64-setup.exe` | Windows 10 / 11 (تثبيت عادي، ويحدّث النسخة المثبتة مع الإبقاء على إعداداتك ونماذجك وسجلك) |
-          | `Sawti_..._x64-portable.zip` | Windows — نسخة محمولة: فك الضغط وشغّل Sawti.exe، تعمل من فلاشة دون تثبيت |
-          | `Sawti_..._aarch64.dmg` | Mac (Apple M1 وما بعده) |
-          | `Sawti_..._x64.dmg` | Mac (Intel) |
+          | `Sayrika_..._x64-setup.exe` | Windows 10 / 11 (تثبيت عادي، ويحدّث النسخة المثبتة مع الإبقاء على إعداداتك ونماذجك وسجلك) |
+          | `Sayrika_..._x64-portable.zip` | Windows — نسخة محمولة: فك الضغط وشغّل Sayrika.exe، تعمل من فلاشة دون تثبيت |
+          | `Sayrika_..._aarch64.dmg` | Mac (Apple M1 وما بعده) |
+          | `Sayrika_..._x64.dmg` | Mac (Intel) |
 
           **Windows:** إذا ظهرت رسالة «Windows protected your PC» اضغط More info ثم Run anyway.
-          **Mac:** بعد النقل إلى Applications نفّذ مرة واحدة في Terminal: `xattr -cr /Applications/Sawti.app`
+          **Mac:** بعد النقل إلى Applications نفّذ مرة واحدة في Terminal: `xattr -cr /Applications/Sayrika.app`
 
           © 2026 Ghayth AlMahadin — غيث المحادين
           TABLE
