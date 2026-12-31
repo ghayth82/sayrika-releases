@@ -1,9 +1,9 @@
 name: Mirror models to Hugging Face
 
-# Copies every model Sawti downloads (speech models in all languages, the
+# Copies every model Sayrika downloads (speech models in all languages, the
 # speaker-separation models and the Piper voices) to huggingface.co/GhaythMahadin,
 # which the app tries first. Runs by itself after every installer build, so a
-# model added to Sawti is copied before users need it. Safe to re-run: files
+# model added to Sayrika is copied before users need it. Safe to re-run: files
 # already copied are skipped.
 # Secrets: HF_TOKEN (Hugging Face, Write) and SAWTI_SOURCE_TOKEN (read-only
 # token for the private source, only the model lists and the script are read).
@@ -15,7 +15,7 @@ on:
         required: false
         default: ""
   workflow_run:
-    workflows: ["Build Sawti installers"]
+    workflows: ["Build Sayrika installers"]
     types: [completed]
 
 concurrency:
